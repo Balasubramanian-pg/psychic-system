@@ -1,0 +1,17 @@
+Feedback — BALASUBRAMANIAN P G (2481)
+
+Mock grade (Progress stage, not final): EXCELLENT
+Total score: 19 / 25
+
+Overall
+Your progress work is substantial and well documented: the raw audit, train-only imputation inside a Pipeline, seven EDA plots that each end in a modelling decision, and an honest reading of the saturated baseline. The most important gaps are a naive reference (majority-class) baseline, post-treatment validation of the outlier and missingness handling, and reproducibility fixes: remove the hard-coded local Windows paths and make the report's package versions match the notebook. Before further modelling, reconcile the report's reproducibility appendix with the notebook's saved outputs. Next, add a majority-class and a simple univariate baseline, then run the planned L1/L2 and missing-indicator sensitivity experiments against cross-validated metrics.
+
+Strengths
+- The raw-data audit is concrete: it reports 242 of 400 rows with a missing value, 3 tab artefacts, and 3 impossible electrolyte readings (sod 4.5, pot 39 and 47), each with a stated action.
+- Imputation statistics are learned inside a scikit-learn Pipeline on the training partition only, and the notebook asserts no NaN remains and that the test scaler was not refit.
+- The collinearity decision is evidence-based: the report shows that log-transforming the BUN/creatinine ratio pushes VIF to 33.5, so the ratio was kept on its natural scale.
+- The baseline interpretation is candid: the perfect test score is questioned and the 'rule of three' bounds are used to show it is not over-claimed.
+
+Areas to improve
+- Add a naive reference (majority-class predictor, and/or prevalence-based Brier) so the logistic baseline's gain can be measured against something simple.
+- Validate the post-treatment state explicitly: show the missingness counts before a
