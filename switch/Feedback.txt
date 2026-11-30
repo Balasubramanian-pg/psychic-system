@@ -14,4 +14,12 @@ Strengths
 
 Areas to improve
 - Add a naive reference (majority-class predictor, and/or prevalence-based Brier) so the logistic baseline's gain can be measured against something simple.
-- Validate the post-treatment state explicitly: show the missingness counts before a
+- Validate the post-treatment state explicitly: show the missingness counts before and after setting the three impossible readings to NaN, and report the counts after imputation for each treated feature.
+- Remove the hard-coded local Windows paths in the CANDIDATES list and use relative paths, so the notebook runs on another machine.
+- Correct the reproducibility appendix so the stated package versions (scikit-learn, pandas) and the notebook filename match the executed notebook and the submitted file.
+- For EDA, add at least one segment comparison or a simple check of the sg and al relationship with the target after the rare-level collapse, and state where a finding is only an association.
+- Add an explicit feature-selection note that states the final 25-column input list with keep/drop reasons, and confirm that no target-derived field is in the inputs.
+
+By criterion (each out of 5)
+- data preparation (4/5): Issues are diagnosed with facts: completeness by column, three whitespace/tab artefacts, and three impossible electrolyte readings set to missing using fixed clinical limits. Learned steps are fitted inside a Pipeline on the training partition. Gaps: most missing values (for example rbc at 38%) are filled with global median or mode and no missing-indicator is tested, and the 'typing error' interpretation of the implausible readings is asserted rather than checked. Post-treatment validation is limited to a zero-NaN check and the df_clean.info() output.
+- eda (4/5): Seven plots cover target balance, missingness, skewness, biomarkers by class, ordinal markers, Spearman correlation, missingness versus label, and univariate AUC. Most carry a written evidence, relevance and next-check block tied to modelling choices, and causal wording is avoided. Gaps: no segment or time comparison beyond class, the bivariate view of the ordinal markers is restricted to rates, and the 'too good to be true' screen is inter
